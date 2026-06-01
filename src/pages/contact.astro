@@ -1,0 +1,104 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Textcols from "../components/Textcols.astro";
+import Heading from "../components/Heading.astro";
+import Starhover from "../components/Starhover.astro";
+import Text from "../components/Text.astro";
+
+const items = [
+  {
+    type: "image",
+    src: "/lykke.webp",
+    alt: "Billede af Lykke Neiiendam.",
+    caption: "Lykke Neiiendam",
+    title: "CEO & Partner",
+    tlf: "+45 45 67 80 97",
+  },
+  {
+    type: "image",
+    src: "/malene.webp",
+    alt: "Billede af Malene Eikers.",
+    caption: "Malene Eikers",
+    title: "Producer & Partner",
+    tlf: "+45 14 65 34 17",
+  },
+  {
+    type: "image",
+    src: "/line.webp",
+    alt: "Billede af Line Gamborg.",
+    caption: "Line Gamborg",
+    title: "Aftenshowet & Partner",
+    tlf: "+45 90 24 78 12",
+  },
+  {
+    type: "image",
+    src: "/lotte.webp",
+    alt: "Billede af Lotte Dyva-Toubo.",
+    caption: "Lotte Dyva-Toubo",
+    title: "COO & Partner",
+    tlf: "+45 54 86 18 29",
+  },
+];
+---
+
+<MainLayout title="Contact">
+  <Textcols title="Contact" textVers={1}>
+    <Heading htmlheading="h2" size="medium">
+      We’d love to hear from you. Whether you have an idea, a project in mind or
+      just want to say hello, feel free to reach out — we’re always open,
+      curious and ready for a good conversation.</Heading
+    >
+  </Textcols>
+  <div class="flex flex-row gap-xl">
+    <Heading
+      htmlheading="h3"
+      size="large"
+      stylingclasses="py-gutter vertical-text lg:hidden"
+      >Bermuda@invoicedrop.com</Heading
+    >
+    <div class="lg:hidden">
+      <Starhover />
+    </div>
+  </div>
+  <a href="mailto:Bermuda@invoicedrop.com">
+    <Heading
+      htmlheading="h3"
+      size="large"
+      stylingclasses="hidden lg:px-xl lg:block lg:mb-5xl cursor-hover"
+      >Bermuda@invoicedrop.com</Heading
+    ></a
+  >
+
+  <Heading
+    htmlheading="h2"
+    size="medium"
+    stylingclasses="px-gutter pt-2xl pb-xl lg:pb-2xl lg:-0 lg:px-xl "
+    >Four women behind Bermuda</Heading
+  >
+  <div
+    class="grid grid-cols-2 lg:grid-cols-4 px-gutter pb-4xl lg:pb-5xl lg:px-xl gap-sm lg:gap-gutter"
+  >
+    {
+      items.map((item, index) => (
+        <div class="pb-gutter">
+          <img src={item.src} alt={item.alt} />
+
+          <Heading
+            htmlheading="h3"
+            size="xsmall"
+            weight="medium"
+            stylingclasses="pt-sm"
+          >
+            {item.caption}
+          </Heading>
+          <Text variant="body" stylingclasses="font-medium">
+            {item.title}
+          </Text>
+          <Text variant="body" stylingclasses="cursor-hover">
+            {item.tlf}
+          </Text>
+        </div>
+      ))
+    }
+  </div>
+</MainLayout>

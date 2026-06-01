@@ -1,0 +1,70 @@
+---
+import Border from "./Border.astro";
+import Text from "./Text.astro";
+import Link from "./Link.astro";
+---
+
+<Border />
+<section class="pt-3xl pb-xl lg:pt-3xl px-gutter lg:px-xl">
+  <div class="flex justify-end h-40 ml-auto">
+    <Link href="#" class="inline-block">
+      <img
+        src="/arrow+text.png"
+        alt="Pil knap"
+        class="h-full object-contain cursor-hover"
+      />
+    </Link>
+  </div>
+  <section class="lg:flex lg:flex-row lg:justify-between">
+    <div class="flex flex-col pt-2xl gap-sm items-start lg:pt-0">
+      <Link href="/work" variant="footer">work</Link>
+      <Link href="/branded-content" variant="footer">branded content</Link>
+      <Link href="/services" variant="footer">services</Link>
+      <Link href="/about" variant="footer">about</Link>
+      <Link href="/contact" variant="footer">contact</Link>
+    </div>
+    <div
+      class="flex lg:justify-end pt-xl lg:pb-0 lg:items-end lg:pt-4xl lg:text-right"
+    >
+      <Text variant="footer"
+        >Kapelvej 46B-Baghuset <br />2200 Copenhagen N, Denmark <br />CVR
+        35815279 <br /><br /><span class="font-medium"
+          >Bermuda@invoicedrop.com</span
+        ></Text
+      >
+    </div>
+  </section>
+  <section class="flex flex-row pt-3xl lg:pt-2xl">
+    <div class="w-50 lg:w-100">
+      <a href="/">
+        <img src="/logo.png" alt="Bermudas logo" class="cursor-hover" />
+      </a>
+    </div>
+    <div class="flex flex-row h-10 lg:h-15 gap-sm ml-auto">
+      <a
+        href="https://www.facebook.com/profile.php?id=100063465041592#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center"
+      >
+        <img
+          src="/facebook_logo.png"
+          alt="Facebook logo"
+          class="h-full w-auto cursor-hover"
+        />
+      </a>
+      <a
+        href="https://www.instagram.com/bermudaproduction/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center"
+      >
+        <img
+          src="/instagram_logo.png"
+          alt="Instagram logo"
+          class="h-full w-auto cursor-hover"
+        />
+      </a>
+    </div>
+  </section>
+</section>

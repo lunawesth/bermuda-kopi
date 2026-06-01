@@ -1,0 +1,73 @@
+---
+const {
+  htmlheading = "h2",
+  size = "medium",
+  weight = "regular",
+  stylingclasses = "",
+  wrapperClasses = "",
+  animate = true,
+} = Astro.props;
+
+const Htmlheading = htmlheading;
+
+const sizeClasses = {
+  xsmall: "text-base lg:text-2xl",
+  medium: "text-2xl lg:text-4xl",
+  large: "text-3xl lg:text-6xl",
+  xlarge: "text-4xl lg:text-7xl",
+  xxlarge: "text-6xl lg:text-9xl",
+};
+
+const weightClasses = {
+  regular: "font-regular",
+  medium: "font-medium",
+  bold: "font-bold",
+};
+
+const baseTextColor = "text-default";
+const mergedStylingClasses = `${baseTextColor} ${stylingclasses ?? ""}`;
+---
+
+<div class={wrapperClasses}>
+  <div class={`heading-animation ${animate ? "" : "is-visible"}`}>
+    <Htmlheading
+      class:list={[
+        sizeClasses[size],
+        weightClasses[weight],
+        mergedStylingClasses,
+      ]}
+    >
+      <slot />
+    </Htmlheading>
+  </div>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+
+  document.querySelectorAll(".heading-animation").forEach((el) => {
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  .heading-animation {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      transform 500ms ease-out,
+      opacity 500ms ease-out;
+  }
+
+  .heading-animation.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
