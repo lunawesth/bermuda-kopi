@@ -1,5 +1,6 @@
 ---
 import Link from "./Link.astro";
+import LanguageToggle from "./LanguageToggle.astro";
 ---
 
 <link
@@ -19,14 +20,12 @@ import Link from "./Link.astro";
     <span>
       <div class="absolute top-11 z-70">
         <a href="/" class="relative">
-          <!-- Sort logo (standard) -->
           <img
             id="logo-black"
             src="/logo.png"
             alt="Bermuda logo"
             class="h-8.25 lg:h-12 cursor-hover"
           />
-          <!-- Hvidt logo (skjult som standard) -->
           <img
             id="logo-white"
             src="/logo-white.png"
@@ -38,44 +37,75 @@ import Link from "./Link.astro";
     </span>
 
     <!-- desktop menu -->
-    <div class="hidden lg:block">
+    <div class="hidden lg:flex lg:items-center lg:gap-2xl">
       <ul class="flex flex-row gap-2xl">
-        <li><Link href="/work" variant="menu">work</Link></li>
+        <li><Link href="/work" variant="menu" data-key="work">work</Link></li>
         <li>
-          <Link href="/branded-content" variant="menu">branded content</Link>
+          <Link
+            href="/branded-content"
+            variant="menu"
+            data-key="branded_content">branded content</Link
+          >
         </li>
-        <li><Link href="/services" variant="menu">services</Link></li>
-        <li><Link href="/about" variant="menu">about</Link></li>
-        <li><Link href="/contact" variant="menu">contact</Link></li>
+        <li>
+          <Link href="/services" variant="menu" data-key="services"
+            >services</Link
+          >
+        </li>
+        <li>
+          <Link href="/about" variant="menu" data-key="about">about</Link>
+        </li>
+        <li>
+          <Link href="/contact" variant="menu" data-key="contact">contact</Link>
+        </li>
       </ul>
+
+      <!-- Sprogskifter-knap (desktop) - initialiseres i script -->
+      <LanguageToggle />
     </div>
 
     <!-- mobile menu -->
-    <button
-      id="menu-btn"
-      class="lg:hidden z-70 flex items-center gap-2 text-default"
-    >
-      menu
-      <span id="menu-icon" class="material-icons">expand_more</span>
-    </button>
+    <div class="lg:hidden flex items-center gap-md">
+      <button id="menu-btn" class="z-70 flex items-center gap-2 text-default">
+        menu
+        <span id="menu-icon" class="material-icons">expand_more</span>
+      </button>
+
+      <!-- Sprogskifter-knap (mobile) - initialiseres i script -->
+      <button
+        id="data-language-toggle"
+        class="p-2 bg-transparent border border-default text-default rounded hover:bg-nav-green hover:text-white transition"
+      >
+        EN
+      </button>
+    </div>
 
     <div
       id="mobile-menu"
       class="fixed top-0 left-0 w-full h-screen bg-nav-dark lg:hidden -translate-y-[100%] transition-transform duration-500 ease-in-out pt-5xl pl-gutter z-60"
     >
       <div class="flex flex-col gap-md">
-        <Link href="/" variant="menudark">frontpage</Link>
-        <Link href="/work" variant="menudark">work</Link>
-        <Link href="/branded-content" variant="menudark">branded content</Link>
-        <Link href="/services" variant="menudark">services</Link>
-        <Link href="/about" variant="menudark">about</Link>
-        <Link href="/contact" variant="menudark">contact</Link>
+        <Link href="/" variant="menudark" data-key="frontpage">frontpage</Link>
+        <Link href="/work" variant="menudark" data-key="work">work</Link>
+        <Link
+          href="/branded-content"
+          variant="menudark"
+          data-key="branded_content">branded content</Link
+        >
+        <Link href="/services" variant="menudark" data-key="services"
+          >services</Link
+        >
+        <Link href="/about" variant="menudark" data-key="about">about</Link>
+        <Link href="/contact" variant="menudark" data-key="contact"
+          >contact</Link
+        >
       </div>
     </div>
   </div>
 </section>
 
 <script client:load>
+  // DOM-elementer
   const menuBtn = document.getElementById("menu-btn");
   const menuIcon = document.getElementById("menu-icon");
   const mobileMenu = document.getElementById("mobile-menu");
@@ -83,27 +113,26 @@ import Link from "./Link.astro";
   const logoWhite = document.getElementById("logo-white");
   const body = document.body;
 
+  // Mobile menu logic (eksisterende)
   menuBtn?.addEventListener("click", () => {
     if (mobileMenu.classList.contains("-translate-y-full")) {
-      // Åbn menuen
       mobileMenu.classList.remove("-translate-y-full");
       mobileMenu.classList.add("translate-y-0");
       menuBtn.classList.remove("text-default");
-      menuBtn.classList.add("text-secondary"); // Skift skriftfarve til hvid
-      menuIcon.textContent = "expand_less"; // Skift pil til opad
-      logoBlack.classList.add("hidden"); // Skjul sort logo
-      logoWhite.classList.remove("hidden"); // Vis hvidt logo
-      body.classList.add("overflow-hidden"); // Forhindrer scrolling
+      menuBtn.classList.add("text-secondary");
+      menuIcon.textContent = "expand_less";
+      logoBlack.classList.add("hidden");
+      logoWhite.classList.remove("hidden");
+      body.classList.add("overflow-hidden");
     } else {
-      // Luk menuen
       mobileMenu.classList.add("-translate-y-full");
       mobileMenu.classList.remove("translate-y-0");
       menuBtn.classList.remove("text-secondary");
-      menuBtn.classList.add("text-default"); // Skift skriftfarve til sort
-      menuIcon.textContent = "expand_more"; // Skift pil til nedad
-      logoBlack.classList.remove("hidden"); // Vis sort logo
-      logoWhite.classList.add("hidden"); // Skjul hvidt logo
-      body.classList.remove("overflow-hidden"); // Tillader scrolling igen
+      menuBtn.classList.add("text-default");
+      menuIcon.textContent = "expand_more";
+      logoBlack.classList.remove("hidden");
+      logoWhite.classList.add("hidden");
+      body.classList.remove("overflow-hidden");
     }
   });
 </script>

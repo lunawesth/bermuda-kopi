@@ -28,5 +28,65 @@ const { title } = Astro.props;
     <footer>
       <Footer />
     </footer>
+    <script type="module">
+      const supabaseUrl = "https://fmdnokxzvtubtnmvhqfm.supabase.co/rest/v1/";
+      const apikey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtZG5va3h6dnR1YnRubXZocWZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNzkxOTAsImV4cCI6MjA5NDY1NTE5MH0.86hIJgtuSaa-csRd13CQtMGx65qpyYO1x0iEQanYksc";
+      const table = "language";
+
+      let currentLanguage = localStorage.getItem("language") || "eng";
+
+      async function fetchTranslations() {
+        const response = await fetch(`${supabaseUrl}${table}?select=*`, {
+          headers: {
+            apikey,
+            Authorization: `Bearer ${apikey}`,
+            "Content-Type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+
+        const translations = {};
+
+        data.forEach((row) => {
+          translations[row.name] = {
+            eng: row.eng,
+            da: row.da,
+          };
+        });
+
+        return translations;
+      }
+
+      async function updatePageLanguage(lang) {
+        const translations = await fetchTranslations();
+
+        document.querySelectorAll("[data-key]").forEach((element) => {
+          const key = element.getAttribute("data-key");
+
+          if (translations[key]?.[lang]) {
+            element.textContent = translations[key][lang];
+          }
+        });
+
+        localStorage.setItem("language", lang);
+
+        document
+          .querySelectorAll("[data-language-toggle]")
+          .forEach((button) => {
+            button.textContent = lang === "eng" ? "DA" : "EN";
+          });
+      }
+
+      await updatePageLanguage(currentLanguage);
+
+      document.querySelectorAll("[data-language-toggle]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          currentLanguage = currentLanguage === "eng" ? "da" : "eng";
+          await updatePageLanguage(currentLanguage);
+        });
+      });
+    </script>
   </body>
 </html>

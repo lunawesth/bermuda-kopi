@@ -7,6 +7,10 @@ import Breaker from "../components/Breaker.astro";
 import Border from "../components/Border.astro";
 import Starhover from "../components/Starhover.astro";
 import Loader from "../components/Loader.astro";
+
+const supabaseUrl = "https://fmdnokxzvtubtnmvhqfm.supabase.co/rest/v1/";
+const apikey =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtZG5va3h6dnR1YnRubXZocWZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwNzkxOTAsImV4cCI6MjA5NDY1NTE5MH0.86hIJgtuSaa-csRd13CQtMGx65qpyYO1x0iEQanYksc";
 ---
 
 <MainLayout title="Frontpage">
@@ -14,9 +18,11 @@ import Loader from "../components/Loader.astro";
 
   <section class="px-gutter lg:px-xl grid grid-cols-2 lg:grid-cols-4">
     <div class="col-span-2 pb-2xl lg:pb-xl lg:col-span-3">
-      <Heading htmlheading="h1" size="xlarge" stylingclasses="lg:leading-20"
-        >We produce engaging documentaries and television across news, lifestyle
-        and reality, from intimate stories to high-end productions.</Heading
+      <Heading
+        htmlheading="h1"
+        size="xlarge"
+        stylingclasses="lg:leading-20"
+        dataKey="welcome">det her virker ikke</Heading
       >
     </div>
     <div class="row-end-3 lg:pt-gutter">

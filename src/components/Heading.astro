@@ -5,6 +5,7 @@ const {
   weight = "regular",
   stylingclasses = "",
   wrapperClasses = "",
+  dataKey = "",
   animate = true,
 } = Astro.props;
 
@@ -36,6 +37,7 @@ const mergedStylingClasses = `${baseTextColor} ${stylingclasses ?? ""}`;
         weightClasses[weight],
         mergedStylingClasses,
       ]}
+      data-key={dataKey}
     >
       <slot />
     </Htmlheading>
