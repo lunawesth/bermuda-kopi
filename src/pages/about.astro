@@ -19,8 +19,8 @@ const items = [
 ---
 
 <MainLayout title="About">
-  <Textcols title="About" textVers={1}>
-    <Heading htmlheading="h2" size="medium">
+  <Textcols title="about-1" textVers={1}>
+    <Heading htmlheading="h2" size="medium" dataKey="about-2">
       We’re based in the heart of Copenhagen's Nørrebro district, tucked away in
       a charming courtyard on Kapelvej – a chracterful older space that is home
       to more than 70 talented people.</Heading
@@ -35,6 +35,7 @@ const items = [
     <Text
       version="body"
       stylingclasses="pb-md lg:pb-gutter pt-lg lg:pt-0 lg:col-start-1 lg:col-end-5 lg:row-start-1 lg:row-end-2 lg:place-content-end"
+      dataKey="about-3"
     >
       We are a group of hands-on, hardworking visual storytellers, who love what
       we do and take pride in creating strong, dedicated and shareworthy branded
@@ -45,11 +46,11 @@ const items = [
       we go over and above to make our clients wishes become a reality.
     </Text>
     <div class="lg:col-start-1 lg:col-end-3 lg:row-start-2 lg:row-end-3">
-      <Text stylingclasses="pb-md lg:pb-lg"
+      <Text stylingclasses="pb-md lg:pb-lg" dataKey="about-4"
         >You are always very welcome to visit us at our office on Nørrebro at
         Kapelvej.</Text
       >
-      <Button href="/contact">contact us</Button>
+      <Button href="/contact" dataKey="about-5-button">contact us</Button>
     </div>
   </section>
   <section class="px-gutter lg:px-xl pb-5xl lg:grid lg:grid-cols-12 lg:gap-lg">
@@ -62,7 +63,7 @@ const items = [
 
     <!-- Højre kolonne -->
     <div class="lg:col-span-10">
-      <Heading htmlheading="h2" size="medium">
+      <Heading htmlheading="h2" size="medium" dataKey="about-6">
         “We’ve built a place where strong ideas and great people come together
         to create something we are all proud of. And where everyone shares the
         same passion for telling meaningful stories.”
@@ -94,6 +95,7 @@ const items = [
       <Text
         variant="body"
         stylingclasses="pt-lg lg:pt-gutter lg:col-start-4 lg:col-end-8"
+        dataKey="about-7"
         >Bermuda Production is a close-knit and welcoming workplace, where
         people work side by side across the entire process. With everything
         in-house, ideas grow naturally from early thoughts to finished

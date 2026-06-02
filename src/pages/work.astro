@@ -22,8 +22,8 @@ const data = (await fetch(curl, options).then((res) => res.json())).sort(
 ---
 
 <MainLayout title="Work">
-  <Textcols title="Work" textVers={2}
-    ><Heading htmlheading="h2" size="xsmall"
+  <Textcols title="work-1" textVers={2}>
+    <Heading htmlheading="h2" size="xsmall" dataKey="work-2"
       >We produce beautiful, emotionally, compelling, shareworthy content for
       forward thinking broadcasters and their viewers nationally and worldwide.
       We specialize in working close to our customers and take their word and
@@ -70,10 +70,10 @@ const data = (await fetch(curl, options).then((res) => res.json())).sort(
   </section>
   <Border />
   <Breaker
-    titleTop="Want to see more?"
-    titleBottom="Check out our Branded Content."
+    titleTopKey="work-3-breaker"
+    titleBottomKey="work-4-breaker"
+    textKey="work-5-breaker"
     link="branded-content"
-    text="see more"
   />
 </MainLayout>
 

@@ -22,7 +22,9 @@ const apikey =
         htmlheading="h1"
         size="xlarge"
         stylingclasses="lg:leading-20"
-        dataKey="welcome">det her virker ikke</Heading
+        dataKey="index-1"
+        >We produce engaging documentaries and television across news, lifestyle
+        and reality, from intimate stories to high-end productions.</Heading
       >
     </div>
     <div class="row-end-3 lg:pt-gutter">
@@ -30,11 +32,14 @@ const apikey =
     </div>
     <div class="pb-4xl row-end-3 lg:col-start-4">
       <div>
-        <Text variant="bodybold" stylingclasses="pb-sm lg:pb-xl"
+        <Text
+          variant="bodybold"
+          stylingclasses="pb-sm lg:pb-xl"
+          dataKey="index-2"
           >A Copenhagen based full-service creative production company.</Text
         >
       </div>
-      <Button href="about">about us</Button>
+      <Button href="about" dataKey="index-3-button" text="about us" />
     </div>
   </section>
   <section>
@@ -43,10 +48,10 @@ const apikey =
       Din browser understøtter ikke dette video-tag.
     </video>
     <Breaker
-      titleTop="Curious?"
-      titleBottom="Well, check out our work."
+      titleTopKey="index-4-breaker"
+      titleBottomKey="index-5-breaker"
+      textKey="index-6-breaker"
       link="work"
-      text="see more"
     />
   </section>
   <Border />
@@ -57,23 +62,24 @@ const apikey =
       <Heading
         htmlheading="h2"
         size="xxlarge"
-        stylingclasses="pb-gutter lg:pb-lg">Our services</Heading
+        stylingclasses="pb-gutter lg:pb-lg"
+        dataKey="index-7">Our services</Heading
       >
       <div class="hidden lg:block lg:pb-2xl">
-        <Button href="services">read more</Button>
+        <Button href="services" dataKey="index-8-button" text="read more" />
       </div>
     </div>
     <div
       class="lg:col-start-8 lg:col-end-13 lg:row-span-1 lg:place-self-center"
     >
-      <Text variant="bodybold" stylingclasses="pb-md"
+      <Text variant="bodybold" stylingclasses="pb-md" dataKey="index-9"
         >We're a passionate and dedicated team that approaches every project
         with the same energy and care, no matter the scale, always striving to
         create meaningful and engaging productions together.</Text
       >
     </div>
     <div class="lg:hidden">
-      <Button href="services">read more</Button>
+      <Button href="services" dataKey="index-8-button" text="read more" />
     </div>
 
     <!-- drop down starter her -->
@@ -90,7 +96,8 @@ const apikey =
               ><Heading
                 htmlheading="h3"
                 stylingclasses="cursor-hover"
-                size="medium">Development</Heading
+                size="medium"
+                dataKey="index-10-dropdown">Development</Heading
               ></span
             >
 
@@ -105,7 +112,11 @@ const apikey =
             class="accordion-content grid grid-rows-[0fr] transition-all duration-300 ease-in-out"
           >
             <div class="overflow-hidden">
-              <Text variant="bodysmall" stylingclasses="pb-md">
+              <Text
+                variant="bodysmall"
+                stylingclasses="pb-md"
+                dataKey="index-11-dropdown"
+              >
                 We develop creative concepts and formats for brands and
                 broadcasters.
               </Text>
@@ -122,7 +133,8 @@ const apikey =
               ><Heading
                 htmlheading="h3"
                 stylingclasses="cursor-hover"
-                size="medium">Production</Heading
+                size="medium"
+                dataKey="index-12-dropdown">Production</Heading
               ></span
             >
 
@@ -137,7 +149,11 @@ const apikey =
             class="accordion-content grid grid-rows-[0fr] transition-all duration-300 ease-in-out"
           >
             <div class="overflow-hidden">
-              <Text variant="bodysmall" stylingclasses="pb-md">
+              <Text
+                variant="bodysmall"
+                stylingclasses="pb-md"
+                dataKey="index-13-dropdown"
+              >
                 Full scale production across documentaries, campaigns and
                 reality.
               </Text>
@@ -154,7 +170,8 @@ const apikey =
               ><Heading
                 htmlheading="h3"
                 stylingclasses="cursor-hover"
-                size="medium">Editing</Heading
+                size="medium"
+                dataKey="index-14-dropdown">Editing</Heading
               ></span
             >
 
@@ -169,7 +186,11 @@ const apikey =
             class="accordion-content grid grid-rows-[0fr] transition-all duration-300 ease-in-out"
           >
             <div class="overflow-hidden">
-              <Text variant="bodysmall" stylingclasses="pb-md">
+              <Text
+                variant="bodysmall"
+                stylingclasses="pb-md"
+                dataKey="index-15-dropdown"
+              >
                 Editing, grading, sound design and final delivery.
               </Text>
             </div>
@@ -185,7 +206,8 @@ const apikey =
               ><Heading
                 htmlheading="h3"
                 stylingclasses="cursor-hover"
-                size="medium">Delivery</Heading
+                size="medium"
+                dataKey="index-16-dropdown">Delivery</Heading
               ></span
             >
 
@@ -200,7 +222,11 @@ const apikey =
             class="accordion-content grid grid-rows-[0fr] transition-all duration-300 ease-in-out"
           >
             <div class="overflow-hidden">
-              <Text variant="bodysmall" stylingclasses="pb-md">
+              <Text
+                variant="bodysmall"
+                stylingclasses="pb-md"
+                dataKey="index-17-dropdown"
+              >
                 Strategic storytelling and creative direction tailored to
                 audiences.
               </Text>

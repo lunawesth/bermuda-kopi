@@ -1,5 +1,5 @@
 ---
-const { variant = "body", stylingclasses = "" } = Astro.props;
+const { variant = "body", stylingclasses = "", dataKey = "" } = Astro.props;
 
 const sizeClasses = {
   body: "text-base",
@@ -13,6 +13,6 @@ const baseTextColor = "text-default";
 const mergedStylingClasses = `${baseTextColor} ${stylingclasses ?? ""}`;
 ---
 
-<p class:list={[sizeClasses[variant], mergedStylingClasses]}>
+<p class:list={[sizeClasses[variant], mergedStylingClasses]} data-key={dataKey}>
   <slot />
 </p>

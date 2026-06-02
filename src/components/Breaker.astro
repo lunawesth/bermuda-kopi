@@ -1,13 +1,15 @@
 ---
 import Heading from "./Heading.astro";
 import Button from "./Button.astro";
-const { titleTop, titleBottom, text, link } = Astro.props;
+
+const { titleTopKey, titleBottomKey, textKey, link } = Astro.props;
 ---
 
 <section class="py-xl px-gutter lg:py-4xl lg:px-xl">
   <Heading htmlheading="h2" size="large" stylingclasses="pb-md lg:pb-xl">
-    <span class="block">{titleTop}</span>
-    <span class="block">{titleBottom}</span>
+    <span class="block" data-key={titleTopKey}></span>
+    <span class="block" data-key={titleBottomKey}></span>
   </Heading>
-  <Button href={"/" + link}>{text}</Button>
+
+  <Button href={"/" + link} dataKey={textKey}> see more </Button>
 </section>

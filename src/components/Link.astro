@@ -1,5 +1,5 @@
 ---
-const { href = "#", target = "_self", variant } = Astro.props;
+const { href = "#", target = "_self", variant, dataKey = "" } = Astro.props;
 
 const variants = {
   menu: "text-default text-base lg:text-2xl hover:underline hover:underline-offset-7 hover:decoration-accent",
@@ -11,6 +11,6 @@ const variants = {
 const classes = variants[variant] || "";
 ---
 
-<a href={href} class={`${classes}`} target={target}>
+<a href={href} class={`${classes}`} target={target} data-key={dataKey}>
   <slot />
 </a>

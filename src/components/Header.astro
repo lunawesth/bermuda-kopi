@@ -39,29 +39,32 @@ import LanguageToggle from "./LanguageToggle.astro";
     <!-- desktop menu -->
     <div class="hidden lg:flex lg:items-center lg:gap-2xl">
       <ul class="flex flex-row gap-2xl">
-        <li><Link href="/work" variant="menu" data-key="work">work</Link></li>
+        <li><Link href="/work" variant="menu" dataKey="work">work</Link></li>
         <li>
-          <Link
-            href="/branded-content"
-            variant="menu"
-            data-key="branded_content">branded content</Link
+          <Link href="/branded-content" variant="menu" dataKey="branded-content"
+            >branded content</Link
           >
         </li>
         <li>
-          <Link href="/services" variant="menu" data-key="services"
+          <Link href="/services" variant="menu" dataKey="services"
             >services</Link
           >
         </li>
         <li>
-          <Link href="/about" variant="menu" data-key="about">about</Link>
+          <Link href="/about" variant="menu" dataKey="about">about</Link>
         </li>
         <li>
-          <Link href="/contact" variant="menu" data-key="contact">contact</Link>
+          <Link href="/contact" variant="menu" dataKey="contact">contact</Link>
         </li>
       </ul>
 
       <!-- Sprogskifter-knap (desktop) - initialiseres i script -->
-      <LanguageToggle />
+      <button
+        data-language-toggle
+        class="border border-primary text-default rounded hover:bg-primary hover:text-white transition px-md py-1 w-fit text-base"
+      >
+        da
+      </button>
     </div>
 
     <!-- mobile menu -->
@@ -70,13 +73,12 @@ import LanguageToggle from "./LanguageToggle.astro";
         menu
         <span id="menu-icon" class="material-icons">expand_more</span>
       </button>
-
       <!-- Sprogskifter-knap (mobile) - initialiseres i script -->
       <button
-        id="data-language-toggle"
-        class="p-2 bg-transparent border border-default text-default rounded hover:bg-nav-green hover:text-white transition"
+        data-language-toggle
+        class="py-1 px-2.5 bg-transparent border border-default text-default rounded text-xs active:bg-accent active:border-accent touch-manipulation"
       >
-        EN
+        en
       </button>
     </div>
 
@@ -85,19 +87,18 @@ import LanguageToggle from "./LanguageToggle.astro";
       class="fixed top-0 left-0 w-full h-screen bg-nav-dark lg:hidden -translate-y-[100%] transition-transform duration-500 ease-in-out pt-5xl pl-gutter z-60"
     >
       <div class="flex flex-col gap-md">
-        <Link href="/" variant="menudark" data-key="frontpage">frontpage</Link>
-        <Link href="/work" variant="menudark" data-key="work">work</Link>
+        <Link href="/" variant="menudark" dataKey="frontpage">frontpage</Link>
+        <Link href="/work" variant="menudark" dataKey="work">work</Link>
         <Link
           href="/branded-content"
           variant="menudark"
-          data-key="branded_content">branded content</Link
+          dataKey="branded-content">branded content</Link
         >
-        <Link href="/services" variant="menudark" data-key="services"
+        <Link href="/services" variant="menudark" dataKey="services"
           >services</Link
         >
-        <Link href="/about" variant="menudark" data-key="about">about</Link>
-        <Link href="/contact" variant="menudark" data-key="contact"
-          >contact</Link
+        <Link href="/about" variant="menudark" dataKey="about">about</Link>
+        <Link href="/contact" variant="menudark" dataKey="contact">contact</Link
         >
       </div>
     </div>

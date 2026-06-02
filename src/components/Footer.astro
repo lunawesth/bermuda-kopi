@@ -17,18 +17,23 @@ import Link from "./Link.astro";
   </div>
   <section class="lg:flex lg:flex-row lg:justify-between">
     <div class="flex flex-col pt-2xl gap-sm items-start lg:pt-0">
-      <Link href="/work" variant="footer">work</Link>
-      <Link href="/branded-content" variant="footer">branded content</Link>
-      <Link href="/services" variant="footer">services</Link>
-      <Link href="/about" variant="footer">about</Link>
-      <Link href="/contact" variant="footer">contact</Link>
+      <Link href="/work" variant="footer" dataKey="work">work</Link>
+      <Link href="/branded-content" variant="footer" dataKey="branded-content">
+        branded content
+      </Link>
+      <Link href="/services" variant="footer" dataKey="services">
+        services
+      </Link>
+      <Link href="/about" variant="footer" dataKey="about"> about </Link>
+      <Link href="/contact" variant="footer" dataKey="contact"> contact </Link>
     </div>
     <div
       class="flex lg:justify-end pt-xl lg:pb-0 lg:items-end lg:pt-4xl lg:text-right"
     >
-      <Text variant="footer"
-        >Kapelvej 46B-Baghuset <br />2200 Copenhagen N, Denmark <br />CVR
-        35815279 <br /><br /><span class="font-medium"
+      <Text variant="footer">
+        Kapelvej 46B-Baghuset <br />
+        Copenhagen N, Denmark
+        <br />CVR 35815279 <br /><br /><span class="font-medium"
           >Bermuda@invoicedrop.com</span
         ></Text
       >

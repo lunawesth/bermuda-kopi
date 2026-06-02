@@ -16,13 +16,13 @@ const options = {
   },
 };
 const data = (await fetch(curl, options).then((res) => res.json())).sort(
-  (a, b) => a.id - b.id
+  (a, b) => a.id - b.id,
 );
 ---
 
 <MainLayout title="Branded Content">
-  <Textcols title="Branded" titleBottom="Content" textVers={2}
-    ><Heading htmlheading="h2" size="xsmall"
+  <Textcols title="bc-1" titleBottom="bc-2" textVers={2}
+    ><Heading htmlheading="h2" size="xsmall" dataKey="bc-3"
       >We are a group of hands-on, hardworking visual storytellers, who love
       what we do and take pride in creating strong, dedicated and shareworthy
       branded content for all our clients, large or small. We know that the best
@@ -47,9 +47,9 @@ const data = (await fetch(curl, options).then((res) => res.json())).sort(
 
   <Border />
   <Breaker
-    titleTop="Want to see more?"
-    titleBottom="Check out our Productions."
+    titleTopKey="bc-4-breaker"
+    titleBottomKey="bc-5-breaker"
+    textKey="bc-6-breaker"
     link="work"
-    text="see more"
   />
 </MainLayout>
