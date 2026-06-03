@@ -39,9 +39,7 @@ const { title } = Astro.props;
       async function fetchTranslations() {
         const response = await fetch(`${supabaseUrl}${table}?select=*`, {
           headers: {
-            apikey,
-            Authorization: `Bearer ${apikey}`,
-            "Content-Type": "application/json",
+            apikey: apikey,
           },
         });
 
